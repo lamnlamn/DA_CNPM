@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle != null ? pageTitle + ' - eHealthCare' : 'eHealthCare'}">eHealthCare</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link th:if="${showSidebar == true}" rel="stylesheet" th:href="@{/css/staff.css}">
+</head>
+<body th:class="${showSidebar == true} ? 'staff'">
+<th:block th:if="${showSidebar == true}"><header th:replace="~{layout/layout-staff :: header}"></header></th:block>
+
+<header th:unless="${showSidebar == true}" class="app-header">
+    <div class="brand-box">
+        <span class="brand-logo">EHC</span>
+        <span class="module-name" th:text="${moduleName != null ? moduleName : 'Hệ thống eHealthCare'}">Hệ thống eHealthCare</span>
+    </div>
+    <div class="user-box" th:if="${currentFullName != null}">
+        <span>
+            <strong th:text="${currentFullName}">Nhân viên</strong>
+            <span class="role-badge" th:text="${currentRole}">Vai trò</span>
+        </span>
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit" class="btn-logout">Đăng xuất</button>
+        </form>
+    </div>
+</header>
+
+<div class="app-body">
+    <th:block th:if="${showSidebar == true}"><aside th:replace="~{layout/layout-staff :: sidebar}"></aside></th:block>
+
+    <div class="app-content">
+        <main layout:fragment="content"></main>
+    </div>
+</div>
+</body>
+</html>
